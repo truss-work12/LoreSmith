@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loresmith – Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121318}
+a{color:#E0A84E;text-decoration:none}a:hover{color:#F2C77E}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-main">
+<div style="min-height: 1000px; background: #121318; color: #ECE6D9; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #17181E; border-right: 1px solid #2A2D37">
+    <dc-import name="Sidebar" active="map" hint-size="100%,900px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 32px; border-bottom: 1px solid #2A2D37">
+      <h1 style="margin: 0; font-family: Fraunces, serif; font-size: 24px">Map</h1>
+      <label style="display: flex; align-items: center; gap: 8px; color: #A39E93; font-size: 14px">Map
+        <select style="height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A2D37; background: #1B1D24; color: #ECE6D9; font: inherit"><option>The Ashen Coast</option><option>Saltgrave (city)</option><option>Under the tide</option></select>
+      </label>
+      <div style="flex: 1 1 120px"></div>
+      <button type="button" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #3A3D48; background: none; color: #ECE6D9; font: inherit">Upload map image</button>
+      <button type="button" style="height: 40px; padding: 0 18px; border-radius: 8px; border: 0; background: #E0A84E; color: #1A1408; font: 600 15px Inter, sans-serif">+ Drop a pin</button>
+    </header>
+
+    <main style="padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: start">
+      <div style="flex: 3 1 560px; min-width: 0; border: 1px solid #2A2D37; border-radius: 14px; overflow: auto; background: #142530">
+        <div style="position: relative; width: 820px; height: 600px; margin: 0 auto">
+          <svg aria-hidden="true" width="820" height="600" style="position: absolute; left: 0; top: 0">
+            <rect width="820" height="600" fill="#142530"></rect>
+            <path d="M0 0H820V110C720 130 660 80 580 140C500 200 440 150 380 190C320 230 280 290 240 320C190 355 130 330 90 410C60 470 40 550 0 600Z" fill="#2E2820" stroke="#5A4630" stroke-width="2"></path>
+            <ellipse cx="575" cy="455" rx="70" ry="38" fill="#2E2820" stroke="#5A4630" stroke-width="2"></ellipse>
+            <circle cx="720" cy="300" r="14" fill="#2E2820" stroke="#5A4630" stroke-width="2"></circle>
+            <path d="M300 260C360 300 420 300 470 330S560 380 600 420" fill="none" stroke="#6FA3E8" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"></path>
+            <path d="M240 330C300 360 380 380 450 330" fill="none" stroke="#6FA3E8" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"></path>
+            <g fill="none" stroke="#1E3442" stroke-width="1.5"><path d="M420 520c20-10 40-10 60 0"></path><path d="M640 220c20-10 40-10 60 0"></path><path d="M180 520c20-10 40-10 60 0"></path></g>
+            <text x="120" y="120" fill="#8E7A5C" font-family="Fraunces, serif" font-size="22" font-style="italic">The Ashen Highlands</text>
+            <text x="470" y="270" fill="#4E7186" font-family="Fraunces, serif" font-size="18" font-style="italic">The Drowned Roads</text>
+            <text x="610" y="560" fill="#4E7186" font-family="Fraunces, serif" font-size="18" font-style="italic">Grey Sea</text>
+          </svg>
+          <template data-sc="for" list="{{pins}}" as="p" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; padding: 0; cursor: pointer; font: inherit">
+              <span style="padding: 4px 10px; border-radius: 6px; background: {{p.labelBg}}; color: {{p.labelFg}}; font-size: 13px; font-weight: 600; white-space: nowrap; border: 1px solid {{p.ring}}">{{p.name}}</span>
+              <span style="width: 14px; height: 14px; border-radius: 50%; background: {{p.color}}; border: 3px solid #121318; box-shadow: 0 0 0 2px {{p.ring}}"></span>
+            </button>
+          </template>
+          <div style="position: absolute; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 6px">
+            <button aria-label="Zoom in" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #2A2D37; background: #1B1D24; color: #ECE6D9; font-size: 20px">+</button>
+            <button aria-label="Zoom out" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #2A2D37; background: #1B1D24; color: #ECE6D9; font-size: 20px">−</button>
+          </div>
+          <div style="position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #C9C3B7; background: #121318; padding: 6px 12px; border-radius: 8px">
+            <span>● Place</span><span style="color: #9EC2F2">┅ Sunken road</span><span style="color: #A39E93">◌ Not written yet</span>
+          </div>
+        </div>
+      </div>
+
+      <aside aria-label="Selected location" style="flex: 1 1 280px; min-width: 0; border: 1px solid #2A2D37; border-radius: 14px; background: #1B1D24; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <span style="color: #5FB3A1; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">{{sel.kind}}</span>
+        <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 26px; line-height: 1.2">{{sel.name}}</h2>
+        <p style="margin: 0; color: #A39E93; font-size: 14px">{{sel.text}}</p>
+        <h3 style="margin: 6px 0 0; font-size: 13px; color: #8E897F; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Lore pinned here</h3>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <template data-sc="for" list="{{sel.here}}" as="h" hint-placeholder-count="3">
+            <a href="Entry.html" style="padding: 8px 10px; border-radius: 8px; background: #22242C; color: #ECE6D9; font-size: 14px">{{h}}</a>
+          </template>
+        </div>
+        <a href="{{sel.href}}" style="display: inline-flex; align-items: center; justify-content: center; height: 40px; margin-top: 4px; border-radius: 8px; background: #E0A84E; color: #1A1408; font-weight: 600">{{sel.cta}}</a>
+      </aside>
+    </main>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-main-script">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pin: 'Saltgrave' }; }
+  renderVals() {
+    const P = [
+      { name: 'Saltgrave', x: 300, y: 252, color: '#5FB3A1', kind: 'Place · City', text: 'Cliff city above the drowned roads. Half its streets end in water.', here: ['Captain Mira Voss', 'The Siege of Saltgrave', 'Ossian the Bell-Keeper'], cta: 'Open entry', href: 'Entry.html' },
+      { name: 'Old Harrow Lighthouse', x: 168, y: 392, color: '#5FB3A1', kind: 'Place · Landmark', text: 'Home base of the last Tidewardens. The light still works. Mostly.', here: ['The Tidewardens', 'Captain Mira Voss'], cta: 'Open entry', href: 'Entry.html' },
+      { name: 'Bell Rock', x: 720, y: 290, color: '#5FB3A1', kind: 'Place · Island', text: 'A single rock with a bell nobody hung. It rings at low tide.', here: ['The Hollow Tide'], cta: 'Open entry', href: 'Entry.html' },
+      { name: 'Harrowmere', x: 575, y: 440, color: '#4A4D58', kind: 'Loose thread · no entry yet', text: 'You mentioned this place twice but haven’t written it yet.', here: ['Mentioned in Saltgrave', 'Mentioned in The Drowned Crown'], cta: 'Create this place', href: 'Create.html' }
+    ];
+    const sel = P.find((p) => p.name === this.state.pin);
+    return {
+      sel,
+      pins: P.map((p) => {
+        const on = p.name === sel.name;
+        return { ...p, pressed: String(on), ring: on ? '#E0A84E' : '#2A2D37', labelBg: on ? '#E0A84E' : '#121318', labelFg: on ? '#1A1408' : '#ECE6D9', pick: () => this.setState({ pin: p.name }) };
+      })
+    };
+  }
+}
+</script>
+<template id="dc-Sidebar">
+<nav aria-label="Loresmith" style="width: 100%; box-sizing: border-box; background: #17181E; color: #ECE6D9; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.4; padding: 18px 14px 20px; display: flex; flex-direction: column; gap: 18px">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; padding: 4px 8px; color: #ECE6D9; text-decoration: none">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #E0A84E; color: #1A1408; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-weight: 700; font-size: 19px">L</span>
+    <span style="font-family: Fraunces, serif; font-weight: 700; font-size: 21px">Loresmith</span>
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.home}}; color: {{fg.home}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>My worlds</a>
+    <a href="Templates.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.templates}}; color: {{fg.templates}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>Templates</a>
+    <a href="Community.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.community}}; color: {{fg.community}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 15c2.5 0 5 2 5 5"></path></svg>Community</a>
+    <a href="Guides.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.guides}}; color: {{fg.guides}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Guides</a>
+  </div>
+
+  <div style="height: 1px; background: #2A2D37"></div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 8px">
+      <span style="width: 28px; height: 28px; border-radius: 6px; background: #3A2A1E; color: #F4E6CC; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-weight: 700; font-size: 15px">A</span>
+      <strong style="flex: 1; font-family: Fraunces, serif; font-size: 16px">The Ashen Coast</strong>
+      <a href="Main.html" style="font-size: 13px; color: #E0A84E; text-decoration: none">Switch</a>
+    </div>
+    <a href="World.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.dashboard}}; color: {{fg.dashboard}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10"></rect><rect x="13" y="3" width="8" height="6"></rect><rect x="13" y="11" width="8" height="10"></rect><rect x="3" y="15" width="8" height="6"></rect></svg>Dashboard</a>
+    <a href="Web.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.web}}; color: {{fg.web}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><circle cx="4" cy="5" r="2"></circle><circle cx="20" cy="6" r="2"></circle><circle cx="18" cy="20" r="2"></circle><path d="M6 6.5l3.6 3.4M18.2 7.3l-3.8 3M16.9 18.2l-2.6-3.9"></path></svg>Lore web</a>
+    <a href="Timeline.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.timeline}}; color: {{fg.timeline}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"></path><circle cx="7" cy="12" r="2"></circle><circle cx="15" cy="12" r="2"></circle><path d="M7 10V5M15 14v5"></path></svg>Timeline</a>
+    <a href="Map.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.map}}; color: {{fg.map}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Map</a>
+    <a href="Entries.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.entries}}; color: {{fg.entries}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg><span style="flex: 1">All entries</span><span style="font-size: 13px; color: #8E897F">42</span></a>
+    <a href="Theme.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.theme}}; color: {{fg.theme}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>Theme &amp; look</a>
+    <a href="Collaborators.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.collab}}; color: {{fg.collab}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6"></path></svg>Collaborators</a>
+    <a href="Export.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.export}}; color: {{fg.export}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>Export &amp; import</a>
+  </div>
+
+  <a href="Create.html" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #E0A84E; color: #1A1408; font-weight: 600; text-decoration: none">+ New entry</a>
+
+  <div style="height: 1px; background: #2A2D37"></div>
+
+  <a href="Settings.html" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; text-decoration: none; background: {{bg.settings}}; color: {{fg.settings}}">
+    <span style="width: 34px; height: 34px; border-radius: 50%; background: #2B2140; color: #ECE6D9; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">JR</span>
+    <span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 14px; font-weight: 600">Your account</strong><span style="font-size: 12px; color: #8E897F">Settings</span></span>
+  </a>
+</nav>
+</template>
+<script type="text/x-dc" id="dc-Sidebar-script">
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const keys = ['home', 'templates', 'community', 'guides', 'dashboard', 'web', 'timeline', 'map', 'entries', 'theme', 'collab', 'export', 'settings'];
+    const bg = {}, fg = {};
+    keys.forEach((k) => { bg[k] = k === active ? '#2A2620' : 'transparent'; fg[k] = k === active ? '#F2C77E' : '#C9C3B7'; });
+    return { bg, fg };
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>

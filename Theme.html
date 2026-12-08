@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loresmith – Customize world theme</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Inter:wght@400;500;600&amp;family=Cinzel:wght@600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=IM+Fell+English&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121318}
+a{color:#E0A84E;text-decoration:none}a:hover{color:#F2C77E}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-main">
+<div style="min-height: 1100px; background: #121318; color: #ECE6D9; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #17181E; border-right: 1px solid #2A2D37">
+    <dc-import name="Sidebar" active="theme" hint-size="100%,900px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 32px; border-bottom: 1px solid #2A2D37">
+    <a href="World.html" style="color: #A39E93; font-size: 14px">← The Ashen Coast</a>
+    <span style="color: #8E897F">/</span>
+    <strong>Theme &amp; look</strong>
+    <div style="flex: 1 1 120px"></div>
+    <button type="button" onClick="{{reset}}" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #3A3D48; background: none; color: #ECE6D9; font: inherit">Reset</button>
+    <a href="World.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 8px; background: #E0A84E; color: #1A1408; font-weight: 600">Apply to world</a>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: start">
+    <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+      <div>
+        <h1 style="margin: 0; font-family: Fraunces, serif; font-size: 36px; line-height: 1.1">Make it feel like your world</h1>
+        <p style="margin: 8px 0 0; color: #A39E93">Every world gets its own look. Readers and co-writers see it exactly like this.</p>
+      </div>
+
+      <section aria-label="Background" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #C9C3B7; letter-spacing: 0.06em; text-transform: uppercase">Mood</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <template data-sc="for" list="{{moods}}" as="m" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}" style="min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: {{m.ring}}; background: #1B1D24; color: #ECE6D9; font: inherit; cursor: pointer; text-align: left">
+              <span style="width: 36px; height: 36px; border-radius: 8px; background: {{m.bg}}; border: 1px solid {{m.border}}; flex: none"></span>
+              <span style="font-weight: 500">{{m.name}}</span>
+            </button>
+          </template>
+        </div>
+      </section>
+
+      <section aria-label="Accent color" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #C9C3B7; letter-spacing: 0.06em; text-transform: uppercase">Accent</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <template data-sc="for" list="{{accents}}" as="a" hint-placeholder-count="5">
+            <button type="button" aria-label="{{a.name}}" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{a.hex}}; border: 3px solid {{a.ring}}; cursor: pointer"></button>
+          </template>
+          <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 22px; border: 1px dashed #3A3D48; color: #A39E93; font-size: 14px">Custom <input type="color" value="{{accent}}" style="width: 28px; height: 28px; border: 0; padding: 0; background: none"></label>
+        </div>
+      </section>
+
+      <section aria-label="Heading font" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #C9C3B7; letter-spacing: 0.06em; text-transform: uppercase">Heading font</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <template data-sc="for" list="{{fonts}}" as="f" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="min-height: 64px; padding: 10px 14px; border-radius: 10px; border: {{f.ring}}; background: #1B1D24; color: #ECE6D9; cursor: pointer; text-align: left; font-family: {{f.stack}}; font-size: 20px">{{f.name}}</button>
+          </template>
+        </div>
+      </section>
+
+      <section aria-label="Corners" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #C9C3B7; letter-spacing: 0.06em; text-transform: uppercase">Corners</h2>
+        <div role="group" style="display: flex; gap: 8px">
+          <template data-sc="for" list="{{corners}}" as="c" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="flex: 1; height: 44px; border-radius: 8px; border: {{c.ring}}; background: #1B1D24; color: #ECE6D9; font: inherit; cursor: pointer">{{c.name}}</button>
+          </template>
+        </div>
+      </section>
+    </div>
+
+    <section aria-label="Live preview" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <span style="color: #8E897F; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Live preview</span>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #2A2D37; background: {{t.bg}}; color: {{t.text}}">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid {{t.border}}">
+          <span style="width: 32px; height: 32px; border-radius: {{rSmall}}; background: {{accent}}; color: #1A1408; display: flex; align-items: center; justify-content: center; font-family: {{font}}; font-weight: 700">A</span>
+          <strong style="font-family: {{font}}; font-size: 20px">The Ashen Coast</strong>
+          <div style="flex: 1"></div>
+          <span style="font-size: 14px; color: {{t.muted}}">Web · Timeline · Map</span>
+        </div>
+        <div style="padding: 28px 28px 32px; display: flex; flex-wrap: wrap; gap: 24px">
+          <div style="flex: 3 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+            <span style="color: {{t.muted}}; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Character</span>
+            <h2 style="margin: 0; font-family: {{font}}; font-size: 40px; line-height: 1.1">Captain Mira Voss</h2>
+            <span style="width: 64px; height: 4px; border-radius: 2px; background: {{accent}}"></span>
+            <p style="margin: 0; line-height: 1.7; color: {{t.text}}">The last captain of the Tidewardens, keeping what's left of the order alive out of Old Harrow Lighthouse with eleven sailors and a lot of debt.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <span style="padding: 6px 12px; border-radius: {{rPill}}; border: 1px solid {{t.border}}; background: {{t.panel}}; font-size: 14px">The Tidewardens</span>
+              <span style="padding: 6px 12px; border-radius: {{rPill}}; border: 1px solid {{t.border}}; background: {{t.panel}}; font-size: 14px">Saltgrave</span>
+              <span style="padding: 6px 12px; border-radius: {{rPill}}; border: 1px solid {{t.border}}; background: {{t.panel}}; font-size: 14px">The Drowned Crown</span>
+            </div>
+            <span style="align-self: start; display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: {{rSmall}}; background: {{accent}}; color: #1A1408; font-weight: 600">Open on the web</span>
+          </div>
+          <div style="flex: 1 1 200px; min-width: 0; border-radius: {{rBig}}; border: 1px solid {{t.border}}; background: {{t.panel}}; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+            <div style="height: 120px; border-radius: {{rSmall}}; background: {{t.border}}"></div>
+            <div style="display: flex; justify-content: space-between"><span style="color: {{t.muted}}">Role</span><span>Captain</span></div>
+            <div style="display: flex; justify-content: space-between"><span style="color: {{t.muted}}">Born</span><span>781 AT</span></div>
+            <div style="display: flex; justify-content: space-between"><span style="color: {{t.muted}}">Status</span><span>Alive</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 4px 0 0; color: #8E897F; font-size: 13px">Coming later: custom CSS, upload your own fonts and backgrounds, per-entry-type colors.</p>
+    </section>
+  </main>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" id="dc-main-script">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mood: 'Ashen', accent: '#E0A84E', font: 'Fraunces', corner: 'Soft' }; }
+  renderVals() {
+    const s = this.state;
+    const on = '2px solid #E0A84E', off = '1px solid #2A2D37';
+    const M = [
+      { name: 'Ashen', bg: '#121318', panel: '#1B1D24', text: '#ECE6D9', muted: '#A39E93', border: '#2A2D37' },
+      { name: 'Parchment', bg: '#EFE4CC', panel: '#F7EFDD', text: '#2B2116', muted: '#6B5B45', border: '#D6C6A5' },
+      { name: 'Deep sea', bg: '#0F1A22', panel: '#162430', text: '#E3EEF2', muted: '#93AAB5', border: '#24394A' },
+      { name: 'Blood moon', bg: '#1A0F10', panel: '#251517', text: '#F2E3E1', muted: '#B39A97', border: '#3D2326' }
+    ];
+    const A = [['Gold', '#E0A84E'], ['Sea glass', '#5FB3A1'], ['Ember', '#E07A5F'], ['Amethyst', '#A88BEB'], ['Frost', '#6FA3E8']];
+    const F = [['Fraunces', 'Fraunces, serif'], ['Cinzel', 'Cinzel, serif'], ['IM Fell English', '"IM Fell English", serif'], ['Space Grotesk', '"Space Grotesk", sans-serif']];
+    const R = { Sharp: [0, 2, 2], Soft: [6, 12, 999], Round: [14, 20, 999] };
+    const t = M.find((m) => m.name === s.mood);
+    const r = R[s.corner];
+    return {
+      t,
+      accent: s.accent,
+      font: F.find((f) => f[0] === s.font)[1],
+      rSmall: r[0] + 'px', rBig: r[1] + 'px', rPill: r[2] + 'px',
+      moods: M.map((m) => ({ ...m, pressed: String(m.name === s.mood), ring: m.name === s.mood ? on : off, pick: () => this.setState({ mood: m.name }) })),
+      accents: A.map(([name, hex]) => ({ name, hex, pressed: String(hex === s.accent), ring: hex === s.accent ? '#ECE6D9' : 'transparent', pick: () => this.setState({ accent: hex }) })),
+      fonts: F.map(([name, stack]) => ({ name, stack, pressed: String(name === s.font), ring: name === s.font ? on : off, pick: () => this.setState({ font: name }) })),
+      corners: Object.keys(R).map((name) => ({ name, pressed: String(name === s.corner), ring: name === s.corner ? on : off, pick: () => this.setState({ corner: name }) })),
+      reset: () => this.setState({ mood: 'Ashen', accent: '#E0A84E', font: 'Fraunces', corner: 'Soft' })
+    };
+  }
+}
+</script>
+<template id="dc-Sidebar">
+<nav aria-label="Loresmith" style="width: 100%; box-sizing: border-box; background: #17181E; color: #ECE6D9; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.4; padding: 18px 14px 20px; display: flex; flex-direction: column; gap: 18px">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; padding: 4px 8px; color: #ECE6D9; text-decoration: none">
+    <span style="width: 32px; height: 32px; border-radius: 8px; background: #E0A84E; color: #1A1408; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-weight: 700; font-size: 19px">L</span>
+    <span style="font-family: Fraunces, serif; font-weight: 700; font-size: 21px">Loresmith</span>
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.home}}; color: {{fg.home}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>My worlds</a>
+    <a href="Templates.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.templates}}; color: {{fg.templates}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>Templates</a>
+    <a href="Community.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.community}}; color: {{fg.community}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 15c2.5 0 5 2 5 5"></path></svg>Community</a>
+    <a href="Guides.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.guides}}; color: {{fg.guides}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Guides</a>
+  </div>
+
+  <div style="height: 1px; background: #2A2D37"></div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 8px">
+      <span style="width: 28px; height: 28px; border-radius: 6px; background: #3A2A1E; color: #F4E6CC; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-weight: 700; font-size: 15px">A</span>
+      <strong style="flex: 1; font-family: Fraunces, serif; font-size: 16px">The Ashen Coast</strong>
+      <a href="Main.html" style="font-size: 13px; color: #E0A84E; text-decoration: none">Switch</a>
+    </div>
+    <a href="World.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.dashboard}}; color: {{fg.dashboard}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10"></rect><rect x="13" y="3" width="8" height="6"></rect><rect x="13" y="11" width="8" height="10"></rect><rect x="3" y="15" width="8" height="6"></rect></svg>Dashboard</a>
+    <a href="Web.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.web}}; color: {{fg.web}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><circle cx="4" cy="5" r="2"></circle><circle cx="20" cy="6" r="2"></circle><circle cx="18" cy="20" r="2"></circle><path d="M6 6.5l3.6 3.4M18.2 7.3l-3.8 3M16.9 18.2l-2.6-3.9"></path></svg>Lore web</a>
+    <a href="Timeline.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.timeline}}; color: {{fg.timeline}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"></path><circle cx="7" cy="12" r="2"></circle><circle cx="15" cy="12" r="2"></circle><path d="M7 10V5M15 14v5"></path></svg>Timeline</a>
+    <a href="Map.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.map}}; color: {{fg.map}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Map</a>
+    <a href="Entries.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.entries}}; color: {{fg.entries}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg><span style="flex: 1">All entries</span><span style="font-size: 13px; color: #8E897F">42</span></a>
+    <a href="Theme.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.theme}}; color: {{fg.theme}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>Theme &amp; look</a>
+    <a href="Collaborators.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.collab}}; color: {{fg.collab}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6"></path></svg>Collaborators</a>
+    <a href="Export.html" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; text-decoration: none; background: {{bg.export}}; color: {{fg.export}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>Export &amp; import</a>
+  </div>
+
+  <a href="Create.html" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 8px; background: #E0A84E; color: #1A1408; font-weight: 600; text-decoration: none">+ New entry</a>
+
+  <div style="height: 1px; background: #2A2D37"></div>
+
+  <a href="Settings.html" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; text-decoration: none; background: {{bg.settings}}; color: {{fg.settings}}">
+    <span style="width: 34px; height: 34px; border-radius: 50%; background: #2B2140; color: #ECE6D9; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">JR</span>
+    <span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 14px; font-weight: 600">Your account</strong><span style="font-size: 12px; color: #8E897F">Settings</span></span>
+  </a>
+</nav>
+</template>
+<script type="text/x-dc" id="dc-Sidebar-script">
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const keys = ['home', 'templates', 'community', 'guides', 'dashboard', 'web', 'timeline', 'map', 'entries', 'theme', 'collab', 'export', 'settings'];
+    const bg = {}, fg = {};
+    keys.forEach((k) => { bg[k] = k === active ? '#2A2620' : 'transparent'; fg[k] = k === active ? '#F2C77E' : '#C9C3B7'; });
+    return { bg, fg };
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>
